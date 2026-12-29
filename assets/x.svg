@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 276 54" width="276" height="54" role="img" aria-label="X: alekyyc"><title>X: alekyyc</title><style>text{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif}.tw{animation:tw 4.5s ease-in-out infinite}@keyframes tw{50%{opacity:.15}}
+.bob{animation:bob 11s ease-in-out infinite}@keyframes bob{50%{transform:translateY(-7px) rotate(1.6deg)}}
+.bl{animation:bl 2s steps(1) infinite}@keyframes bl{0%{opacity:1}30%{opacity:.1}}
+.hl{animation:hl 7s ease-in-out infinite}.hr{animation:hr 7s ease-in-out infinite}
+@keyframes hl{0%,100%{transform:translate(-13px,4px)}45%,55%{transform:none}}@keyframes hr{0%,100%{transform:translate(13px,-3px)}45%,55%{transform:none}}
+.sp{animation:sp 7s linear infinite}@keyframes sp{0%,43%{opacity:0}46%{opacity:1}48%{opacity:.35}50%{opacity:1}60%,100%{opacity:0}}
+.rp{animation:rp 7s linear infinite}@keyframes rp{0%,45%{opacity:0}48%{opacity:var(--o)}58%,100%{opacity:0}}
+.sc{animation:sc 6s ease-in-out infinite}@keyframes sc{0%,55%,100%{opacity:0}25%{opacity:.8}}</style><defs><clipPath id="fr"><rect width="276" height="54" rx="10"/></clipPath></defs><g clip-path="url(#fr)"><rect x="0.5" y="0.5" width="275" height="53" rx="10" fill="#0b0b0b" stroke="#242424"/><g transform="translate(20 17) scale(.85)"><path d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z" fill="#fafafa"/></g><text x="54" y="32" font-size="14" fill="#fafafa" font-weight="600" text-anchor="start">X</text><text x="256" y="32" font-size="14" fill="#969696" font-weight="400" text-anchor="end">@alekyyc</text></g></svg>
