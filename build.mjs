@@ -1,4 +1,4 @@
-// Draws the animated banner and link buttons in this profile's README.
+// Draws the animated banner, the strip under the space station and the link buttons in this profile's README.
 // GitHub plays CSS animation inside an SVG image, but no scripts, so everything is drawn ahead of time.
 // `node fetch.mjs && node build.mjs` refreshes the numbers and redraws.
 import fs from 'fs'
@@ -54,8 +54,8 @@ const CSS=`text{font-family:${FONT}}.tw{animation:tw 4.5s ease-in-out infinite}@
 const svg=(w,h,title,body,r=12)=>`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" width="${w}" height="${h}" role="img" aria-label="${title}"><title>${title}</title><style>${CSS}</style><defs><clipPath id="fr"><rect width="${w}" height="${h}" rx="${r}"/></clipPath></defs><g clip-path="url(#fr)">${body}</g></svg>`
 
 const GL={A:'0111010001100011111110001100011000 1',L:'10000100001000010000100001000011111',E:'11111100001000011110100001000011111',K:'10001100101010011000101001001010001',H:'10001100011000111111100011000110001',O:'01110100011000110001100011000101110',T:'11111001000010000100001000010000100'}
-function pixelName(t,x,y,p){let X=x,base='',cols=[];for(const ch of 'ALEKHOLT'){const g=GL[ch].replace(/ /g,'');for(let i=0;i<35;i++)if(g[i]=='1'){const c=i%5,q=sq(X+c*p,y+(i/5|0)*p,n1(p*.82));base+=q;(cols[Math.round((X-x)/p)+c]??=[]).push(q)}X+=p*6}
- return `<path d="${base}" fill="${t.ink}"/>`+cols.map((c,i)=>c?`<path class="sc" style="animation-delay:${n1(i*.06)}s" d="${c.join('')}" fill="${t.lv[4]}" opacity="0"/>`:'').join('')}
+function pixelName(t,x,y,p,glow=t.lv[4]){let X=x,base='',cols=[];for(const ch of 'ALEKHOLT'){const g=GL[ch].replace(/ /g,'');for(let i=0;i<35;i++)if(g[i]=='1'){const c=i%5,q=sq(X+c*p,y+(i/5|0)*p,n1(p*.82));base+=q;(cols[Math.round((X-x)/p)+c]??=[]).push(q)}X+=p*6}
+ return `<path d="${base}" fill="${t.ink}"/>`+cols.map((c,i)=>c?`<path class="sc" style="animation-delay:${n1(i*.06)}s" d="${c.join('')}" fill="${glow}" opacity="0"/>`:'').join('')}
 const BIO=['Solo developer','39.8% CAGR quantitative model']
 
 // ---------- banner ----------
@@ -74,9 +74,17 @@ const ICON={X:'M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7
 const badge=(t,n)=>{const w=276,h=54,ic=n=='Instagram'?`<g fill="none" stroke="${t.ink}" stroke-width="2.2"><rect x="1.5" y="1.5" width="21" height="21" rx="6"/><circle cx="12" cy="12" r="5"/></g><circle cx="18" cy="6" r="1.5" fill="${t.ink}"/>`:`<path d="${ICON[n]}" fill="${t.ink}"/>`
  return svg(w,h,`${n}: alekyyc`,card(t,0,0,w,h)+`<g transform="translate(20 17) scale(.85)">${ic}</g>`+T(54,32,14,n,{f:t.ink,w:600})+T(w-20,32,14,'@alekyyc',{f:t.mute,a:'end'}),10)}
 
+// ---------- strip under the space station: name, bio, one bar per day ----------
+function strip(t){const h=150,x0=318,bw=(W-32-x0)/since.length,grey=['#181818','#3d3d3d','#6b6b6b','#a3a3a3','#fafafa']
+ return[W,h,`<rect width="${W}" height="${h}" fill="${t.card}"/><rect width="${W}" height="1" fill="${t.line}"/>`+pixelName(t,32,34,5,'#6b6b6b')+T(32,94,15,BIO[0],{f:t.ink,w:600})+T(32,116,14,BIO[1],{f:t.mute})
+ +since.map((d,i)=>{const q=Math.max(1.5,Math.sqrt(d[1]/best)*58);return`<rect x="${n1(x0+i*bw)}" y="${n1(92-q)}" width="${n1(bw*.72)}" height="${n1(q)}" fill="${grey[d[1]?d[2]:0]}"/>`}).join('')
+ +T(x0,116,13,`<tspan fill="${t.ink}" font-weight="600">${STATS[0][0]}</tspan> contributions ${SPAN}`,{f:t.mute})+T(W-32,116,13,'Swift, Python, Metal, JavaScript',{f:t.mute,a:'end'})]}
+
 // ---------- write ----------
 const still=s=>s.replace(/animation:[^;}]+/g,'animation:none') // for visitors who ask for less motion
 fs.mkdirSync(OUT,{recursive:true})
 const[w,h,b]=hero(t),s=svg(w,h,`AlekHolt. ${BIO.join('. ')}. ${STATS.map(a=>a.join(' ')).join(', ')}.`,b)
 fs.writeFileSync(OUT+'/banner.svg',s);fs.writeFileSync(OUT+'/banner-still.svg',still(s))
+{const[w,h,b]=strip(t),s=svg(w,h,`AlekHolt. ${BIO.join('. ')}. ${STATS[0][0]} contributions ${SPAN}.`,b,0)
+fs.writeFileSync(OUT+'/strip.svg',s);fs.writeFileSync(OUT+'/strip-still.svg',still(s))}
 for(const n of['X','TikTok','Instagram'])fs.writeFileSync(`${OUT}/${n.toLowerCase()}.svg`,badge(t,n))
