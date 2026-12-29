@@ -10,7 +10,7 @@
 -->
 
 <p align="center">
-  <a href="https://x.com/alekyyc"><img src="assets/x.svg" width="32.5%" alt="X: alekyyc"></a>
-  <a href="https://www.tiktok.com/@alekyyc"><img src="assets/tiktok.svg" width="32.5%" alt="TikTok: alekyyc"></a>
-  <a href="https://www.instagram.com/alekyyc"><img src="assets/instagram.svg" width="32.5%" alt="Instagram: alekyyc"></a>
+  <a href="https://x.com/alekyyc"><img src="assets/x.svg" width="31.5%" alt="X: alekyyc"></a>
+  <a href="https://www.tiktok.com/@alekyyc"><img src="assets/tiktok.svg" width="31.5%" alt="TikTok: alekyyc"></a>
+  <a href="https://www.instagram.com/alekyyc"><img src="assets/instagram.svg" width="31.5%" alt="Instagram: alekyyc"></a>
 </p>
